@@ -107,10 +107,9 @@ Python 3, standard library plus `requests` and `matplotlib` (see `requirements.t
 
 ## The same data as a dbt project
 
-The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 8 models and 23 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%). See [dbt/README.md](dbt/README.md). `dbt build` passes 31/31.
+The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 9 models and 30 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), and a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%). See [dbt/README.md](dbt/README.md). `dbt build` passes 39/39.
 
 ## What's next
 
 - Pull CTA service data (scheduled vs actual service) to test whether service cuts explain part of the rail lag.
-- Break the recovery down by day type and year to see whether weekends recovered first.
 - Track the 2026 pace against 2019 and 2025 as the year closes.

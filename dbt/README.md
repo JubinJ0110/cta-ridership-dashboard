@@ -45,6 +45,10 @@ Lineage: `cta.ridership` → `stg_ridership` → `int_daily_totals` → marts.
   onward) vs the 2019 Sunday and weekday averages. Christmas Day
   averages ~214k rides, about a third of a normal Sunday; New Year's
   Eve is the busiest holiday at ~569k.
+- **marts / `daytype_recovery_by_year`** — average daily rides by day
+  type and year as a percentage of the same day type's 2019 average.
+  Weekends recovered first: in 2026 (Jan–Sep) Sundays/holidays are
+  96.8% of 2019, Saturdays 92.4%, weekdays 73.0%.
 
 ## Tests
 
