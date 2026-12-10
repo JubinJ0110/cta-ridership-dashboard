@@ -107,7 +107,7 @@ Python 3, standard library plus `requests` and `matplotlib` (see `requirements.t
 
 ## The same data as a dbt project
 
-The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 9 models and 30 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), and a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%). See [dbt/README.md](dbt/README.md). `dbt build` passes 39/39.
+The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 10 models and 37 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%), and an `annual_mode_totals` mart showing bus share rising from 52.1% in 2019 to 59.1% in 2025. See [dbt/README.md](dbt/README.md). `dbt build` passes 47/47.
 
 ## What's next
 

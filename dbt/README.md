@@ -49,6 +49,10 @@ Lineage: `cta.ridership` → `stg_ridership` → `int_daily_totals` → marts.
   type and year as a percentage of the same day type's 2019 average.
   Weekends recovered first: in 2026 (Jan–Sep) Sundays/holidays are
   96.8% of 2019, Saturdays 92.4%, weekdays 73.0%.
+- **marts / `annual_mode_totals`** — yearly bus, rail, and total rides
+  with the bus share of rides and total rides as a percentage of 2019.
+  Bus share rose from 52.1% in 2019 to 59.1% in 2025; 2020 was the low
+  at 197.5M rides, 43.3% of 2019. 2026 covers Jan–Sep only.
 
 ## Tests
 

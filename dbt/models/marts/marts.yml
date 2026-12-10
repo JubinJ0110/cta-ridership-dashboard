@@ -132,3 +132,38 @@ models:
         description: Average daily rides as a percentage of the same day type's 2019 average.
         tests:
           - not_null
+
+  - name: annual_mode_totals
+    description: >
+      Yearly bus, rail, and total rides with the bus share of rides and
+      total rides as a percentage of 2019 — the SQL mirror of
+      charts/yearly_total_rides.png and charts/bus_vs_rail_share.png.
+      Bus share rose from 52.1% in 2019 to 59.1% in 2025; 2020 was the
+      low at 197.5M rides, 43.3% of 2019. 2026 covers Jan–Sep only, so
+      its pct_of_2019 (57.5%) is not comparable to full years.
+    columns:
+      - name: year
+        description: Calendar year.
+        tests:
+          - unique
+          - not_null
+      - name: bus
+        description: Bus boardings in the year.
+        tests:
+          - not_null
+      - name: rail
+        description: Rail boardings in the year.
+        tests:
+          - not_null
+      - name: total_rides
+        description: Total boardings in the year.
+        tests:
+          - not_null
+      - name: bus_share_pct
+        description: Bus boardings as a percentage of total rides in the year.
+        tests:
+          - not_null
+      - name: pct_of_2019
+        description: Total rides as a percentage of 2019 total rides.
+        tests:
+          - not_null
