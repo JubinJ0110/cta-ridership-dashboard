@@ -54,6 +54,11 @@ Lineage: `cta.ridership` → `stg_ridership` → `int_daily_totals` → marts.
   Bus share rose from 52.1% in 2019 to 59.1% in 2025; 2020 was the low
   at 197.5M rides, 43.3% of 2019. 2026 covers Jan–Sep only.
 
+- **marts / `yearly_volatility`** — yearly mean, population standard
+  deviation, and coefficient of variation of daily rides, all days and
+  weekdays only. CV fell from 29.8% in 2019 to 21.9% in Jan–Sep 2026,
+  the lowest in the series; the 2020 spike (71.2%) is the collapse.
+
 ## Tests
 
 Run with `dbt build` (models + tests together) or `dbt test` alone:

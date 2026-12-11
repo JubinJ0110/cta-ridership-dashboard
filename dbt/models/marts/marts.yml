@@ -167,3 +167,48 @@ models:
         description: Total rides as a percentage of 2019 total rides.
         tests:
           - not_null
+
+  - name: yearly_volatility
+    description: >
+      Yearly volatility of daily rides: mean, population standard
+      deviation, and coefficient of variation (CV = std dev / mean) of
+      daily total_rides, all days and weekdays only — the SQL mirror of
+      charts/volatility_by_year.png. CV fell from 29.8% in 2019 to 21.9%
+      in Jan–Sep 2026, the lowest in the series; the 2020 spike (71.2%)
+      is the COVID collapse, not normal volatility. Weekday-only CV fell
+      from its 2019 peak of 11.5% to 10.4% in 2026. 2026 covers Jan–Sep
+      only.
+    columns:
+      - name: year
+        description: Calendar year.
+        tests:
+          - unique
+          - not_null
+      - name: days
+        description: Days in the year (273 for 2026, Jan–Sep only).
+        tests:
+          - not_null
+      - name: mean_daily_rides
+        description: Mean daily total rides in the year.
+        tests:
+          - not_null
+      - name: stddev_daily_rides
+        description: Population standard deviation of daily total rides.
+        tests:
+          - not_null
+      - name: cv_pct
+        description: Coefficient of variation of daily total rides, percent.
+        tests:
+          - not_null
+      - name: weekday_mean_daily_rides
+        description: Mean daily total rides on weekdays (day_type W).
+        tests:
+          - not_null
+      - name: weekday_stddev_daily_rides
+        description: Population standard deviation of weekday daily total rides.
+        tests:
+          - not_null
+      - name: weekday_cv_pct
+        description: Coefficient of variation of weekday daily total rides, percent.
+        tests:
+          - not_null

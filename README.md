@@ -49,6 +49,22 @@ Weekday commuting is the weak spot — consistent with remote and hybrid work cu
 
 Rail fell further in 2020 and has closed the gap more slowly. Bus now carries about 59% of rides, up from 52% before COVID.
 
+**Volatility: the system is getting more predictable**
+
+| Year | CV, all days | CV, weekdays only |
+|------|--------------|-------------------|
+| 2019 | 29.8% | 11.5% |
+| 2020 | 71.2% | 67.2% |
+| 2022 | 27.4% | 14.8% |
+| 2025 | 23.6% | 11.7% |
+| 2026* | 21.9% | 10.4% |
+
+Daily ridership is less jumpy than before COVID, not more. The coefficient of variation (standard deviation divided by the mean — the fair comparison, since the mean level halved) fell from 29.8% in 2019 to 21.9% in January–September 2026, the lowest in the 26-year series. The 2020 spike (71.2%) is the collapse itself. Part of the decline is mechanical — weekends recovered faster than weekdays, narrowing the weekday/weekend gap that drives day-to-day variance — but the weekday-only series, which controls for that mix, tells the same story: 11.5% in 2019, the pre-COVID peak, down to 10.4% in 2026.
+
+\* 2026 covers January–September only.
+
+![Ridership volatility by year](charts/volatility_by_year.png)
+
 **The longer view matters too**
 
 Ridership was already falling before COVID. The all-time peak in this data is **2012 at 545.6M rides**; 2019 was already about 16% below that. So the COVID drop hit a system in long-term decline, and "back to 2019" would still be well below the peak.
@@ -107,7 +123,7 @@ Python 3, standard library plus `requests` and `matplotlib` (see `requirements.t
 
 ## The same data as a dbt project
 
-The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 10 models and 37 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%), and an `annual_mode_totals` mart showing bus share rising from 52.1% in 2019 to 59.1% in 2025. See [dbt/README.md](dbt/README.md). `dbt build` passes 47/47.
+The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 11 models and 46 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%), an `annual_mode_totals` mart showing bus share rising from 52.1% in 2019 to 59.1% in 2025, and a `yearly_volatility` mart showing daily rides getting less jumpy (CV 29.8% in 2019 to 21.9% in Jan–Sep 2026). See [dbt/README.md](dbt/README.md). `dbt build` passes 57/57.
 
 ## What's next
 
