@@ -65,6 +65,23 @@ Daily ridership is less jumpy than before COVID, not more. The coefficient of va
 
 ![Ridership volatility by year](charts/volatility_by_year.png)
 
+**Service cuts hit rail harder**
+
+| Month | Rail delivered | Bus delivered |
+|-------|---------------|---------------|
+| Jun 2022 | 70.4% | 80.1% |
+| Sep 2022 | 75.3% | 83.1% |
+| Dec 2022 | 75.4% | 83.4% |
+| Jan 2023 | 80.6% | 92.7% |
+| May 2023 | 89.4% | 93.6% |
+| **Mean** | **79.0%** | **87.3%** |
+
+CTA's own monthly scorecards report the share of scheduled service actually delivered: across June 2022–May 2023 rail averaged 79.0% and bus 87.3%, a gap of 8.3 points. In the worst month, June 2022, only 70.4% of scheduled rail service ran — about 1 in 4 trains never showed — against 80.1% of buses. Rail ridership sat at roughly half of 2019 levels in those same months while bus ran at about 60–67%, so the service shortfall lines up with the ridership lag: the mode that lost the most service also lost the most riders. Both series improved into 2023, but part of that improvement is the denominator shrinking — CTA optimized rail schedules in October 2022 and cut bus schedules in January 2023 to match staffing, so fewer scheduled trips made the percentage look better without more trips running.
+
+This is CTA's self-reported delivery rate, not an independent trip-level audit: bus is actual trips divided by scheduled trips, rail is trains passing through track circuits divided by scheduled service. A trip-level scheduled-vs-actual comparison from the GTFS-Realtime feeds still needs the free Bus Tracker and Train Tracker API keys (see docs/service_delivery.md).
+
+![Share of scheduled service delivered](charts/service_delivery.png)
+
 **The longer view matters too**
 
 Ridership was already falling before COVID. The all-time peak in this data is **2012 at 545.6M rides**; 2019 was already about 16% below that. So the COVID drop hit a system in long-term decline, and "back to 2019" would still be well below the peak.
@@ -127,5 +144,5 @@ The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL 
 
 ## What's next
 
-- Pull CTA service data (scheduled vs actual service) to test whether service cuts explain part of the rail lag.
+- Run the trip-level scheduled-vs-actual audit from the GTFS-Realtime feeds once the free Bus Tracker and Train Tracker API keys are in hand — the monthly scorecard series shows rail delivery lagging bus, but a trip-level audit would pin down which lines and times of day lose the most service.
 - Track the 2026 pace against 2019 and 2025 as the year closes.
