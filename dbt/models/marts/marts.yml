@@ -212,3 +212,41 @@ models:
         description: Coefficient of variation of weekday daily total rides, percent.
         tests:
           - not_null
+
+  - name: monthly_mode_share
+    description: >
+      Monthly bus, rail, and total rides with each mode's share of
+      boardings — the SQL mirror of charts/monthly_mode_share.png.
+      Bus share is seasonal in both eras (February peak, summer
+      trough) and the swing widened after COVID: average February bus
+      share rose from 53.5% in 2015–2019 to 61.1% in 2023–2026
+      (+7.6 points, the biggest monthly gain), while September gained
+      least (+5.7). The highest month in the series is May 2020 at
+      75.3%; the lowest is July 2016 at 49.8%. 2026 covers Jan–Sep
+      only.
+    columns:
+      - name: month
+        description: First day of the month.
+        tests:
+          - unique
+          - not_null
+      - name: bus
+        description: Bus boardings in the month.
+        tests:
+          - not_null
+      - name: rail
+        description: Rail boardings in the month.
+        tests:
+          - not_null
+      - name: total_rides
+        description: Total boardings in the month.
+        tests:
+          - not_null
+      - name: bus_share_pct
+        description: Bus boardings as a percentage of total rides in the month.
+        tests:
+          - not_null
+      - name: rail_share_pct
+        description: Rail boardings as a percentage of total rides in the month.
+        tests:
+          - not_null

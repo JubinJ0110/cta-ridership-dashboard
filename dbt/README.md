@@ -59,6 +59,13 @@ Lineage: `cta.ridership` → `stg_ridership` → `int_daily_totals` → marts.
   weekdays only. CV fell from 29.8% in 2019 to 21.9% in Jan–Sep 2026,
   the lowest in the series; the 2020 spike (71.2%) is the collapse.
 
+- **marts / `monthly_mode_share`** — monthly bus, rail, and total rides
+  with each mode's share of boardings. Bus share is seasonal (February
+  peak, summer trough) and the swing widened after COVID: average
+  February bus share rose from 53.5% in 2015–2019 to 61.1% in
+  2023–2026, the biggest monthly gain; May 2020 (75.3%) is the highest
+  month in the series, July 2016 (49.8%) the lowest.
+
 ## Tests
 
 Run with `dbt build` (models + tests together) or `dbt test` alone:

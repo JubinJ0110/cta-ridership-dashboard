@@ -82,6 +82,28 @@ This is CTA's self-reported delivery rate, not an independent trip-level audit: 
 
 ![Share of scheduled service delivered](charts/service_delivery.png)
 
+**Mode share is seasonal — and rail lost the most share in winter**
+
+| Calendar month (avg) | Bus share 2015–2019 | Bus share 2023–2026 | Change |
+|----------------------|---------------------|---------------------|--------|
+| February | 53.5% | 61.1% | +7.6 |
+| April | 52.5% | 59.7% | +7.2 |
+| July | 50.6% | 57.0% | +6.4 |
+| August | 50.7% | 56.7% | +6.1 |
+| September | 52.0% | 57.7% | +5.7 |
+| December | 53.5% | 60.1% | +6.6 |
+| **All months** | **52.2%** | **58.7%** | **+6.5** |
+
+Bus share has always been seasonal — highest in winter, lowest in summer — and COVID widened the swing. Before COVID the average February ran 53.5% bus against 50.6% in July, a 3.0-point seasonal spread; in 2023–2026 February averages 61.1% against 56.7% in August, a 4.4-point spread. Every calendar month gained bus share, but winter gained most (December–February +7.2 points on average) and early fall least (September +5.7), so rail's lag is partly seasonal: rail lost the most share in the months when it was already relatively weakest.
+
+That is share of boardings, not proof of why. It is consistent with downtown commuting and winter trips — rail-heavy travel — recovering less than the everyday local trips buses carry, while summer leisure travel, where rail was always relatively stronger, came back more. The boarding data alone cannot separate that from the service shortfall above or from fare and pass mix.
+
+The long view is starker. Monthly bus share fell from the low 60s in the early 2000s (62.4% in 2001) to about 52% by 2019 — fifteen years of rail gaining share, with summer months briefly going majority-rail (July 2016 bottomed at 49.8% bus, the lowest month in the series). The break was abrupt: February 2020 53.9%, March 57.7%, April 72.1%, May 75.3% — the highest month in 309 months — and share stayed in the mid-60s through winter 2020–21. At 59.1% in 2025, bus share is back to roughly its 2010 level (59.2%): a decade-plus of rail share gains unwound.
+
+Seasonal averages weight each month-year equally; October–December in 2023–2026 average three years, since 2026 is January–September.
+
+![Monthly bus share of boardings](charts/monthly_mode_share.png)
+
 **The longer view matters too**
 
 Ridership was already falling before COVID. The all-time peak in this data is **2012 at 545.6M rides**; 2019 was already about 16% below that. So the COVID drop hit a system in long-term decline, and "back to 2019" would still be well below the peak.
@@ -140,7 +162,7 @@ Python 3, standard library plus `requests` and `matplotlib` (see `requirements.t
 
 ## The same data as a dbt project
 
-The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 11 models and 46 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%), an `annual_mode_totals` mart showing bus share rising from 52.1% in 2019 to 59.1% in 2025, and a `yearly_volatility` mart showing daily rides getting less jumpy (CV 29.8% in 2019 to 21.9% in Jan–Sep 2026). See [dbt/README.md](dbt/README.md). `dbt build` passes 57/57.
+The `dbt/` folder rebuilds the same analysis the analytics-engineering way: SQL models (staging → intermediate → marts), tests, and docs, running locally on DuckDB against the same SQLite file — no cloud account needed. It has 12 models and 53 tests, including a `weekday_recovery` mart showing Monday as the weakest recovery (~69% of 2019) and Thursday the strongest (~75%), a `daytype_recovery_by_year` mart showing weekends recovered first (2026 Sundays/holidays 96.8% of 2019 vs weekdays 73.0%), an `annual_mode_totals` mart showing bus share rising from 52.1% in 2019 to 59.1% in 2025, a `yearly_volatility` mart showing daily rides getting less jumpy (CV 29.8% in 2019 to 21.9% in Jan–Sep 2026), and a `monthly_mode_share` mart showing bus share is seasonal and rail lost the most share in winter (average February 53.5% in 2015–2019 to 61.1% in 2023–2026). See [dbt/README.md](dbt/README.md). `dbt build` passes 65/65.
 
 ## What's next
 
